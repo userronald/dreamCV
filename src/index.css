@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 97%;
+    --foreground: 220 20% 14%;
+
+    --card: 40 25% 99%;
+    --card-foreground: 220 20% 14%;
+
+    --popover: 40 25% 99%;
+    --popover-foreground: 220 20% 14%;
+
+    --primary: 220 20% 14%;
+    --primary-foreground: 40 20% 97%;
+
+    --secondary: 40 15% 93%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 40 12% 92%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 168 56% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 168 56% 40%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 40 20% 95%;
+    --sidebar-foreground: 220 20% 20%;
+    --sidebar-primary: 168 56% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 15% 90%;
+    --sidebar-accent-foreground: 220 20% 14%;
+    --sidebar-border: 40 15% 88%;
+    --sidebar-ring: 168 56% 40%;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --shadow-soft: 0 2px 20px -4px hsl(220 20% 14% / 0.08);
+    --shadow-card: 0 4px 30px -6px hsl(220 20% 14% / 0.1);
+    --shadow-elevated: 0 12px 40px -8px hsl(220 20% 14% / 0.15);
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 40 15% 92%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 40 15% 92%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 40 15% 92%;
+
+    --primary: 40 15% 92%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 40 15% 88%;
+
+    --muted: 220 12% 20%;
+    --muted-foreground: 40 8% 55%;
+
+    --accent: 168 56% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 12% 22%;
+    --input: 220 12% 22%;
+    --ring: 168 56% 40%;
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 40 15% 88%;
+    --sidebar-primary: 168 56% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 12% 16%;
+    --sidebar-accent-foreground: 40 15% 88%;
+    --sidebar-border: 220 12% 22%;
+    --sidebar-ring: 168 56% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border rounded-xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  .form-section {
+    @apply glass-card p-6 space-y-4;
+  }
+
+  .tag-input {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-accent/10 text-accent border border-accent/20;
+  }
+
+  .template-card {
+    @apply relative overflow-hidden rounded-xl border-2 border-transparent cursor-pointer transition-all duration-300;
+  }
+
+  .template-card:hover {
+    @apply border-accent/40;
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-2px);
+  }
+
+  .template-card.active {
+    @apply border-accent;
+    box-shadow: 0 0 0 3px hsl(168 56% 40% / 0.15);
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-foreground flex items-center gap-2;
+    font-family: var(--font-heading);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg bg-background border border-input text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-accent transition-all duration-200 text-sm;
+  }
+
+  .input-error {
+    @apply border-destructive focus:ring-destructive/30;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-accent-foreground font-medium text-sm transition-all duration-200 hover:opacity-90 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-secondary text-secondary-foreground font-medium text-sm transition-all duration-200 hover:bg-secondary/80 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-muted-foreground font-medium text-sm transition-all duration-200 hover:bg-secondary hover:text-foreground;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-destructive font-medium text-sm transition-all duration-200 hover:bg-destructive/10;
+  }
+}
